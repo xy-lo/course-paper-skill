@@ -1,0 +1,4 @@
+interface:
+  display_name: "大作业论文skill"
+  short_description: "从课程要求出发，规划综述结构、组织比较论证并精修中文段落"
+  default_prompt: "请用 $course-paper 根据课程要求、范文和我的笔记，检查章节分工和分类重叠，先给二级目录及每节要回答的问题。"
