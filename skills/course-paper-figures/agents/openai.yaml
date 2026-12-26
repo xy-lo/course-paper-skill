@@ -1,0 +1,4 @@
+interface:
+  display_name: "大作业论文绘图skill"
+  short_description: "制作中文课程论文可编辑配图，检查字号与留白并导出适合 Word 的插图"
+  default_prompt: "请用 $course-paper-figures 根据论文段落绘制可编辑的对照图，检查印刷字号并导出 Word 用图。"

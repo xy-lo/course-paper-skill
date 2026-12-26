@@ -1,10 +1,33 @@
-# 大作业论文skill
+# 大作业论文写作与绘图 Skills
+
+同一个仓库，两个可以独立安装的 Codex 技能。写论文时先确定需要解释的问题，再决定哪张图能说明它。
+
+| 要做的事 | 调用 | 交付 |
+|---|---|---|
+| [大作业论文写作](skills/course-paper/SKILL.md) | `$course-paper` | 目录、比较论证、中文改写、证据核验 |
+| [大作业论文绘图](skills/course-paper-figures/SKILL.md) | `$course-paper-figures` | 论文插图、可编辑 PPT、Word 用图与字号检查 |
+
+## 从一段话到一张图
+
+假设一个实例同时收到请求 A 和 B。A 耗时 2 个单位，完成后触发 3 个单位的外部操作。B 耗时 3 个单位。两次调度中 A 的执行时间相同，为什么它所属任务的完成时间能从 8 提前到 5？
+
+![两种执行顺序的时序对照](examples/schedule.png)
+
+这是构造的教学示例，外部操作不占用推理实例。可以分两步请求，也可以直接使用其中一项。
+
+> `$course-paper` 请用这个例子写一段研究动机，区分请求执行时间和任务完成时间。说明前提，别把示意数字写成实测结果。
+
+> `$course-paper-figures` 把这段话画成上下两种排程，共用时间轴，保持耗时不变。用原生 PPT 制作，按 16.4 cm 栏宽导出 SVG 和 Word 复制版，检查下标与留白。
+
+[六种构图方法](skills/course-paper-figures/references/layouts.md) · [复现示例与排查 Word 错位](skills/course-paper-figures/references/word.md) · [示例代码](skills/course-paper-figures/scripts/example.py)
+
+## 写作示例
 
 给正在写中文课程论文、尤其是技术综述的人使用。把课程要求、范文、阅读笔记和已有草稿放在一起，从你当前卡住的地方开始。
 
 **调用名** `$course-paper`　·　[技能入口](skills/course-paper/SKILL.md)　·　[结构设计](skills/course-paper/references/structure.md)　·　[中文改写实例](skills/course-paper/references/prose.md)　·　[证据与图表核验](skills/course-paper/references/evidence.md)
 
-## 一个例子
+### 分类交叉时怎样决定段落分工
 
 “缓存复用、请求路由、多轮对话这几节总在讲同一篇论文，该怎么分？”
 
@@ -18,24 +41,27 @@
 
 ## 安装
 
-在 Codex 中使用技能安装器：
+在 Codex 中按需选择一条或分别执行两条。
 
 ```text
 $skill-installer 请从 https://github.com/xy-lo/course-paper-skill/tree/main/skills/course-paper 安装 course-paper。
+$skill-installer 请从 https://github.com/xy-lo/course-paper-skill/tree/main/skills/course-paper-figures 安装 course-paper-figures。
 ```
 
 也可以在 macOS 或 Linux 终端安装。以下命令在目标目录不存在时才复制，已有同名技能时请先确认版本。
 
 ```sh
 git clone https://github.com/xy-lo/course-paper-skill.git
-dest="${CODEX_HOME:-$HOME/.codex}/skills/course-paper"
-mkdir -p "$(dirname "$dest")"
-if [ ! -e "$dest" ] && [ ! -L "$dest" ]; then
-  cp -R course-paper-skill/skills/course-paper "$dest"
-fi
+base="${CODEX_HOME:-$HOME/.codex}/skills"
+mkdir -p "$base"
+for name in course-paper course-paper-figures; do
+  if [ ! -e "$base/$name" ] && [ ! -L "$base/$name" ]; then
+    cp -R "course-paper-skill/skills/$name" "$base/$name"
+  fi
+done
 ```
 
-重启 Codex 后使用 `$course-paper`。写作指南本身没有第三方依赖。文献检索、Word 编辑和渲染需要当前环境具备相应工具与材料访问权限。
+重启 Codex 后使用对应调用名。写作指南和绘图方法可以直接阅读。运行绘图脚本时按[依赖清单](skills/course-paper-figures/requirements.txt)准备 Python 环境，PPT 转 PDF 可用 PowerPoint 或 LibreOffice。已有安装不会自动更新，请按原安装方式更新对应目录。
 
 ## 可以直接这样问
 
